@@ -69,6 +69,7 @@ def build_executable():
         "--include-package=PIL",
         "--include-package=tools.image_batch_converter",
         f"--include-data-dir={Path(__file__).parent / 'lang'}=lang",
+        f"--include-data-files={Path(__file__).parent / 'LICENSE'}=LICENSE",
         f"--include-qt-plugins={','.join(qt_plugins)}",
         "--report=compilation-report.xml",
         f"--output-dir={Path(__file__).parent / 'dist'}",

@@ -10,7 +10,7 @@
     <xsl:variable name="componentId" select="@Id" />
     <xsl:copy>
       <xsl:apply-templates select="@*|node()" />
-      <w:RegistryValue Root="HKCU" Key="Software\still-standing88\Photon Snapshot\Components"
+      <w:RegistryValue Root="HKCU" Key="Software\Joybytes\PhotonSnapshot\Components"
                        Name="{@Id}" Type="integer" Value="1" KeyPath="yes" />
       <w:RemoveFolder Id="remove_{@Id}" Directory="{../@Id}" On="uninstall" />
       <xsl:for-each select="ancestor::w:Directory[@Id != current()/../@Id]">

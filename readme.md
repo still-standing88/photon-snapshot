@@ -48,4 +48,4 @@ python build.py
 
 ## License
 
-[MIT](./LICENSE)
+Copyright © 2026 still-standing88. Photon Snapshot is licensed under the [GNU General Public License, version 3 or later](./LICENSE).

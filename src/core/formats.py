@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from functools import lru_cache
 import io
+import sys
 from PIL import Image
 
 @dataclass(frozen=True)
@@ -36,6 +37,23 @@ FORMATS = (
     ImageFormat('WEBP', 'WebP', ('.webp',), True, True),
 )
 
+PROJECT_EXTENSION = '.photonanim'
+
+
+def openable_extensions():
+    """Extensions decoded by the bundled Pillow codecs and the project loader."""
+    # These plugins recognize files without a bundled pixel decoder. EPS
+    # requires Ghostscript, and Pillow renders WMF/EMF only on Windows.
+    unavailable = {'BUFR', 'EPS', 'GRIB', 'HDF5', 'MPEG'}
+    if sys.platform != 'win32' or not hasattr(Image.core, 'drawwmf'):
+        unavailable.add('WMF')
+    registered = Image.registered_extensions()
+    return sorted({
+        ext for ext, codec in registered.items()
+        if codec in Image.OPEN and codec not in unavailable
+    } | {PROJECT_EXTENSION})
+
+
 def get_format(value):
     value = str(value).upper().lstrip('.')
     for fmt in FORMATS:
@@ -55,8 +73,8 @@ def file_filter(save=False, projects=False):
     if not save:
         extensions = [e for f in formats for e in f.extensions]
         if projects:
-            extensions.append('.photonanim')
-            rows.append('Photon Animation Project (*.photonanim)')
+            extensions.append(PROJECT_EXTENSION)
+            rows.append(f'Photon Animation Project (*{PROJECT_EXTENSION})')
         rows.insert(0, 'Image files (' + ' '.join('*' + e for e in extensions) + ')')
     return ';;'.join(rows)
 

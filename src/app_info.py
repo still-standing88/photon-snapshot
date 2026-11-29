@@ -8,16 +8,16 @@ import os
 
 
 APP_NAME = "Photon Snapshot"
-APP_DESCRIPTION = "An accessible, cross-platform image viewer and editor with customizable hotkeys."
+APP_DESCRIPTION = APP_NAME
 APP_VERSION = "1.0.0"
-APP_PUBLISHER = "still-standing88"
+APP_PUBLISHER = "Joybytes"
 APP_AUTHOR = "still-standing88"
-APP_LICENSE = "MIT"
+APP_LICENSE = "GPL-3.0-or-later"
 APP_COPYRIGHT = "Copyright © 2026 still-standing88"
 
 APP_WEBSITE = "https://github.com/still-standing88/photon-snapshot"
 APP_GITHUB_REPO = "still-standing88/photon-snapshot"  # owner/repo
-APP_SUPPORT_EMAIL = ""
+APP_SUPPORT_EMAIL = "support@joybytes.dev"
 
 # Folder name under the user's home directory where all app data (SQLite
 # database, logs, screenshots, lang overrides, ...) is stored.

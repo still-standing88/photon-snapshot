@@ -9,13 +9,14 @@ from .document import Document, Frame
 from .image import PhotonImage
 from .frame_store import FrameStore, DEFAULT_IMPORT_BYTES
 from .export import atomic_write, check_cancel, normalize_colour
+from .formats import PROJECT_EXTENSION
 
 MAX_FRAMES = 10000
 MAX_MANIFEST_BYTES = 8 * 1024**2
 
 
 def decode_document(path, cancel=None, progress=None, import_limit=DEFAULT_IMPORT_BYTES, cache_bytes=None, sequence_policy=None):
-    if Path(path).suffix.lower() == '.photonanim':
+    if Path(path).suffix.lower() == PROJECT_EXTENSION:
         return load_project(path, cancel, import_limit)
     with Image.open(path) as image:
         fmt = image.format

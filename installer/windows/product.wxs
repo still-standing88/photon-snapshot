@@ -1,13 +1,24 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Product Id="*" Name="Photon Snapshot" Language="1033" Version="$(var.ProductVersion)"
-           Manufacturer="still-standing88" UpgradeCode="12345678-1234-1234-1234-123456789012">
+           Manufacturer="Joybytes" UpgradeCode="12345678-1234-1234-1234-123456789012">
 
     <Package InstallerVersion="200" Compressed="yes" InstallScope="perUser" Platform="x64"
-             Description="Photon Snapshot - Image Viewer/Editor"
-             Comments="An advanced  image viewing application" />
-    
-    <MajorUpgrade DowngradeErrorMessage="A newer version of Photon Snapshot is already installed." />
+             Description="Photon Snapshot" />
+
+    <!-- Replace earlier installer layouts, including the legacy 1.2.0 MSI. -->
+    <MajorUpgrade AllowDowngrades="yes" Schedule="afterInstallInitialize" />
+    <Upgrade Id="12345678-1234-1234-1234-123456789012">
+      <UpgradeVersion Minimum="$(var.ProductVersion)" IncludeMinimum="no"
+                      OnlyDetect="yes" Property="NEWERPHOTON" />
+    </Upgrade>
+    <Property Id="LEGACYPHOTONINSTALLDIR" Secure="yes">
+      <RegistrySearch Id="LegacyApplicationFolderRegistry" Root="HKCU"
+                      Key="Software\still-standing88\Photon Snapshot" Name="InstallDir" Type="raw" />
+    </Property>
+    <Condition Message="A newer version of Photon Snapshot is already installed.">
+      Installed OR NOT NEWERPHOTON OR LEGACYPHOTONINSTALLDIR
+    </Condition>
     <MediaTemplate EmbedCab="yes" />
 
     <UIRef Id="WixUI_InstallDir" />
@@ -19,12 +30,9 @@
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/still-standing88" />
     <Property Id="ARPNOREPAIR" Value="1" />
     
-    <!-- <WixVariable Id="WixUIBannerBmp" Value="installer\windows\banner.bmp" />
-    <WixVariable Id="WixUIDialogBmp" Value="installer\windows\dialog.bmp" /> -->
-
     <Property Id="INSTALLFOLDER" Secure="yes">
-      <RegistrySearch Id="ApplicationFolderRegistry" Root="HKCU" 
-                      Key="Software\still-standing88\Photon Snapshot" Name="InstallDir" Type="raw" />
+      <RegistrySearch Id="ApplicationFolderRegistry" Root="HKCU"
+                      Key="Software\Joybytes\PhotonSnapshot" Name="InstallDir" Type="raw" />
     </Property>
 
     <Feature Id="ProductFeature" Title="Photon Snapshot" Level="1" 
@@ -44,13 +52,10 @@
   <Fragment>
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="LocalAppDataFolder">
-        <Directory Id="INSTALLFOLDER" Name="Photon Snapshot" />
+        <Directory Id="PublisherFolder" Name="Joybytes">
+          <Directory Id="INSTALLFOLDER" Name="PhotonSnapshot" />
+        </Directory>
       </Directory>
-      
-      <!-- <Directory Id="ProgramFilesFolder">
-        <Directory Id="INSTALLFOLDER" Name="Photon Snapshot" />
-      </Directory> -->
-      
       <Directory Id="ProgramMenuFolder">
         <Directory Id="ApplicationProgramsFolder" Name="Photon Snapshot" />
       </Directory>
@@ -64,13 +69,13 @@
       <Component Id="ApplicationShortcut" Guid="*">
         <Shortcut Id="ApplicationStartMenuShortcut"
                   Name="Photon Snapshot"
-                  Description="Photon Snapshot - Advanced Image Viewer"
+                  Description="Photon Snapshot"
                   Target="[INSTALLFOLDER]PhotonSnapshot.exe"
                   WorkingDirectory="INSTALLFOLDER"
                   Icon="PhotonSnapshot.exe" />
         <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall" />
         <RegistryValue Root="HKCU" 
-                       Key="Software\still-standing88\Photon Snapshot" 
+                       Key="Software\Joybytes\PhotonSnapshot"
                        Name="installed" 
                        Type="integer" 
                        Value="1" 
@@ -84,12 +89,12 @@
       <Component Id="DesktopShortcut" Guid="*">
         <Shortcut Id="DesktopApplicationShortcut"
                   Name="Photon Snapshot"
-                  Description="Photon Snapshot - Image Viewer/Editor"
+                  Description="Photon Snapshot"
                   Target="[INSTALLFOLDER]PhotonSnapshot.exe"
                   WorkingDirectory="INSTALLFOLDER"
                   Icon="PhotonSnapshot.exe" />
         <RegistryValue Root="HKCU"
-                       Key="Software\still-standing88\Photon Snapshot"
+                       Key="Software\Joybytes\PhotonSnapshot"
                        Name="DesktopShortcut"
                        Type="integer"
                        Value="1"
@@ -101,35 +106,39 @@
   <Fragment>
     <DirectoryRef Id="INSTALLFOLDER">
       <Component Id="FileAssociations" Guid="*">
-        <RegistryValue Root="HKCU" Key="Software\Classes\.jpg\OpenWithProgids" 
+        <?foreach Extension in $(var.ImageExtensions) ?>
+        <RegistryValue Root="HKCU" Key="Software\Classes\$(var.Extension)\OpenWithProgids"
                        Name="PhotonSnapshot.jpg" Value="" Type="string" />
-        <RegistryValue Root="HKCU" Key="Software\Classes\.jpeg\OpenWithProgids" 
-                       Name="PhotonSnapshot.jpg" Value="" Type="string" />
-        <RegistryValue Root="HKCU" Key="Software\Classes\.png\OpenWithProgids" 
-                       Name="PhotonSnapshot.jpg" Value="" Type="string" />
-        <RegistryValue Root="HKCU" Key="Software\Classes\.gif\OpenWithProgids" 
-                       Name="PhotonSnapshot.jpg" Value="" Type="string" />
-        <RegistryValue Root="HKCU" Key="Software\Classes\.bmp\OpenWithProgids" 
-                       Name="PhotonSnapshot.jpg" Value="" Type="string" />
-        <RegistryValue Root="HKCU" Key="Software\Classes\.webp\OpenWithProgids"
-                       Name="PhotonSnapshot.jpg" Value="" Type="string" />
-        <RegistryValue Root="HKCU" Key="Software\Classes\.tif\OpenWithProgids"
-                       Name="PhotonSnapshot.jpg" Value="" Type="string" />
-        <RegistryValue Root="HKCU" Key="Software\Classes\.tiff\OpenWithProgids"
-                       Name="PhotonSnapshot.jpg" Value="" Type="string" />
-        <RegistryValue Root="HKCU" Key="Software\Classes\.photonanim\OpenWithProgids"
-                       Name="PhotonSnapshot.jpg" Value="" Type="string" />
-        
-        <RegistryValue Root="HKCU" Key="Software\Classes\PhotonSnapshot.jpg" 
-                       Value="Photon Snapshot Image" Type="string" />
-        <RegistryValue Root="HKCU" Key="Software\Classes\PhotonSnapshot.jpg\shell\open\command" 
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\PhotonSnapshot.exe\SupportedTypes"
+                       Name="$(var.Extension)" Value="" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Joybytes\PhotonSnapshot\Capabilities\FileAssociations"
+                       Name="$(var.Extension)" Value="PhotonSnapshot.jpg" Type="string" />
+        <?endforeach?>
+
+        <!-- Keep the ProgID used by previous versions for existing defaults. -->
+        <RegistryValue Root="HKCU" Key="Software\Classes\PhotonSnapshot.jpg"
+                       Value="Photon Snapshot" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\PhotonSnapshot.jpg\Application"
+                       Name="ApplicationName" Value="Photon Snapshot" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\PhotonSnapshot.jpg\DefaultIcon"
+                       Value="&quot;[INSTALLFOLDER]PhotonSnapshot.exe&quot;,0" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\PhotonSnapshot.jpg\shell\open\command"
                        Value="&quot;[INSTALLFOLDER]PhotonSnapshot.exe&quot; &quot;%1&quot;" Type="string" />
-        
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\PhotonSnapshot.exe"
+                       Name="FriendlyAppName" Value="Photon Snapshot" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\PhotonSnapshot.exe\DefaultIcon"
+                       Value="&quot;[INSTALLFOLDER]PhotonSnapshot.exe&quot;,0" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Classes\Applications\PhotonSnapshot.exe\shell\open\command"
+                       Value="&quot;[INSTALLFOLDER]PhotonSnapshot.exe&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Joybytes\PhotonSnapshot\Capabilities"
+                       Name="ApplicationName" Value="Photon Snapshot" Type="string" />
+        <RegistryValue Root="HKCU" Key="Software\Joybytes\PhotonSnapshot\Capabilities"
+                       Name="ApplicationDescription" Value="Photon Snapshot" Type="string" />
         <RegistryValue Root="HKCU"
-                       Key="Software\still-standing88\Photon Snapshot"
-                       Name="FileAssociations"
-                       Type="integer"
-                       Value="1"
+                       Key="Software\RegisteredApplications"
+                       Name="Photon Snapshot"
+                       Type="string"
+                       Value="Software\Joybytes\PhotonSnapshot\Capabilities"
                        KeyPath="yes" />
       </Component>
     </DirectoryRef>
@@ -139,11 +148,12 @@
     <DirectoryRef Id="INSTALLFOLDER">
       <Component Id="ApplicationRegistration" Guid="*">
         <RegistryValue Root="HKCU"
-                       Key="Software\still-standing88\Photon Snapshot"
+                       Key="Software\Joybytes\PhotonSnapshot"
                        Name="InstallDir"
                        Type="string"
                        Value="[INSTALLFOLDER]"
                        KeyPath="yes" />
+        <RemoveFolder Id="RemovePublisherFolder" Directory="PublisherFolder" On="uninstall" />
       </Component>
     </DirectoryRef>
   </Fragment>

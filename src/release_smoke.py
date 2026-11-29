@@ -15,13 +15,18 @@ def run(output_folder):
     from core.image import PhotonImage
     from core.animation_io import decode_document, save_project, load_project
     from core.export import ExportOptions, export_document
+    from core.formats import openable_extensions
     from core.batch_conversion import SourceEntry, BatchSettings, DestinationOptions, run_batch
     from gui.main_window import MainWindow
     from gui.artwork_renderer import render_frame
     import app_info
     output = Path(output_folder).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    checks = {'version': app_info.APP_VERSION, 'passed': False}
+    checks = {
+        'version': app_info.APP_VERSION,
+        'openable_extensions': openable_extensions(),
+        'passed': False,
+    }
     app = QApplication.instance() or QApplication([])
     app.setQuitOnLastWindowClosed(False)
     install_translation('en')
