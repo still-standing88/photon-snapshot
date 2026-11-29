@@ -7,7 +7,7 @@ from PySide6.QtCore import Qt, QSignalBlocker
 from PySide6.QtGui import QAction, QColor
 from core.document import Document, Frame
 from core.image import PhotonImage
-from core.formats import file_filter, format_for_path, get_format
+from core.formats import PROJECT_EXTENSION, file_filter, format_for_path, get_format
 from core.export import ExportOptions, export_document
 from core.animation_io import decode_document, save_project
 from core.processing import resize
@@ -331,23 +331,40 @@ class AnimationWorkspace:
         if not document:
             return
         path = self.current_file_path
-        project = bool(document.has_artwork or (document.animation and (save_as or not path or Path(path).suffix.lower() == '.photonanim')))
-        if save_as or not path or (document.has_artwork and Path(path).suffix.lower() != '.photonanim'):
+        source = Path(path) if path else None
+        source_is_project = source is not None and source.suffix.lower() == PROJECT_EXTENSION
+        can_save_source = source_is_project
+        if source is not None and not source_is_project:
+            try:
+                can_save_source = format_for_path(source).writable
+            except ValueError:
+                can_save_source = False
+        save_as = save_as or (source is not None and not can_save_source)
+        project = document.has_artwork or (document.animation and (save_as or not path or source_is_project))
+        if save_as or not path or (document.has_artwork and not source_is_project):
             filters = 'Photon Animation Project (*.photonanim)' if project else file_filter(save=True)
-            suggested = str(Path(path).with_suffix('.photonanim')) if project and path else path or ''
+            suggested = path or ''
+            if source is not None and (project or not can_save_source):
+                extension = PROJECT_EXTENSION if project else get_format(self.export_options.format_id).extension
+                suggested = str(source.with_suffix(extension))
             path, selected = QFileDialog.getSaveFileName(self, _('Save Animation Project') if project else _('Save Image As'), suggested, filters)
             if not path:
                 return
             if not Path(path).suffix:
                 fmt = 'PHOTONANIM' if project else selected.split()[0].upper()
-                path += '.photonanim' if project else get_format(fmt).extension
-            project = Path(path).suffix.lower() == '.photonanim'
-        if document.animation and not project and not get_format(format_for_path(path).id).animation:
-            QMessageBox.warning(self, _('Choose an Animation Format'), _('Save an editable .photonanim project or export GIF/WebP. Use Export Current Frame for still images.'))
-            return
+                path += PROJECT_EXTENSION if project else get_format(fmt).extension
+            project = Path(path).suffix.lower() == PROJECT_EXTENSION
         options = self.export_options
         if not project:
-            fmt = format_for_path(path).id
+            try:
+                output_format = format_for_path(path)
+            except ValueError as exc:
+                QMessageBox.warning(self, _('Save Image As'), str(exc))
+                return
+            if document.animation and not output_format.animation:
+                QMessageBox.warning(self, _('Choose an Animation Format'), _('Save an editable .photonanim project or export GIF/WebP. Use Export Current Frame for still images.'))
+                return
+            fmt = output_format.id
             if save_as or fmt != options.format_id:
                 dialog = ExportDialog(self, document=document)
                 dialog.options.load({**__import__('dataclasses').asdict(options), 'format_id': fmt, 'quality': min(options.quality, 95)})

@@ -172,6 +172,26 @@ class InterfaceCompletionTests(regressions.AppRegressionTests):
         self.assertEqual([f.duration_ms for f in window.editor.document.frames], [40, 130, 70])
         self.drain_jobs(window)
 
+    def test_save_from_open_only_format_prompts_for_export_path(self):
+        window = self.window()
+        source = Path(self.directory.name) / 'source.ppm'
+        Image.new('RGB', (20, 10), 'red').save(source)
+        original = source.read_bytes()
+        window.load_file(str(source))
+        window.editor.apply_invert()
+        destination = source.with_suffix('.png')
+        with (patch('gui.animation_workspace.QFileDialog.getSaveFileName',
+                    return_value=(str(destination), 'PNG files (*.png)')) as save_dialog,
+              patch.object(ExportDialog, 'exec', return_value=1)):
+            window.save_file()
+        self.assertEqual(save_dialog.call_args.args[2], str(destination))
+        self.assertEqual(window.current_file_path, str(destination))
+        self.assertFalse(window.editor.is_dirty)
+        self.assertEqual(source.read_bytes(), original)
+        with Image.open(destination) as result:
+            self.assertEqual(result.getpixel((0, 0))[:3], (0, 255, 255))
+        self.drain_jobs(window)
+
     def test_translated_windows_fit_small_screen_and_frame_order_stays_chronological(self):
         from utilities.i18n import install_translation
         from utilities.theme_manager import apply_theme
