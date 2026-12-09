@@ -241,6 +241,12 @@ class AnimationPanel(QWidget):
     def refresh(self):
         document = self.editor.document
         if not document:
+            self._thumbnail_key = None
+            if self._thumbnail_job:
+                self._thumbnail_job.control.cancel()
+            self.model.icons.clear()
+            self.model.reset([])
+            self.update_context_actions()
             return
         self._refreshing = True
         self.model.reset(document.frames)

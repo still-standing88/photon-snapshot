@@ -6,6 +6,10 @@ on:
       - "v*"
   workflow_dispatch:
     inputs:
+      rebuild_release:
+        description: Replace all platform assets on the existing version's release
+        type: boolean
+        default: false
       rebuild_windows_release:
         description: Replace the Windows assets on the existing version's release
         type: boolean
@@ -54,7 +58,7 @@ jobs:
         shell: bash
         env:
           TARGET_ARCH: ${{ matrix.target.arch }}
-          WINDOWS_RELEASE_REBUILD: ${{ inputs.rebuild_windows_release }}
+          RELEASE_REBUILD: ${{ inputs.rebuild_release || inputs.rebuild_windows_release }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           python - <<'PY'
@@ -74,10 +78,10 @@ jobs:
               sys.exit(f"Invalid package version: {APP_VERSION}")
           if os.environ["GITHUB_REF_TYPE"] == "tag" and os.environ["GITHUB_REF_NAME"] != f"v{APP_VERSION}":
               sys.exit(f"Release tag must be v{APP_VERSION}")
-          if os.environ["WINDOWS_RELEASE_REBUILD"] == "true" and (
+          if os.environ["RELEASE_REBUILD"] == "true" and (
               os.environ["GITHUB_REF_TYPE"] != "branch" or os.environ["GITHUB_REF_NAME"] != os.environ["DEFAULT_BRANCH"]
           ):
-              sys.exit("Run the Windows release rebuild from the default branch")
+              sys.exit("Run the release rebuild from the default branch")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
               print(f"value={APP_VERSION}", file=output)
           PY
@@ -216,7 +220,7 @@ jobs:
   release:
     name: Publish GitHub release
     needs: build
-    if: github.ref_type == 'tag' || inputs.rebuild_windows_release
+    if: github.ref_type == 'tag' || inputs.rebuild_release || inputs.rebuild_windows_release
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -234,10 +238,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           WINDOWS_RELEASE_REBUILD: ${{ inputs.rebuild_windows_release }}
+          RELEASE_REBUILD: ${{ inputs.rebuild_release || inputs.rebuild_windows_release }}
           PACKAGE_VERSION: ${{ needs.build.outputs.version }}
         run: |
           tag="$GITHUB_REF_NAME"
-          if [[ "$WINDOWS_RELEASE_REBUILD" == true ]]; then
+          if [[ "$RELEASE_REBUILD" == true ]]; then
             tag="v$PACKAGE_VERSION"
           fi
           prefix="release-artifacts/PhotonSnapshot-${tag#v}"
@@ -264,7 +269,7 @@ jobs:
             fi
           done
 
-          if [[ "$WINDOWS_RELEASE_REBUILD" == true ]]; then
+          if [[ "$RELEASE_REBUILD" == true ]]; then
             gh release upload "$tag" "${assets[@]}" --clobber
             exit
           fi

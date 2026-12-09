@@ -71,14 +71,7 @@ class TaskbarIcon(QObject):
         self.show_action.setText(_("Hide") if visible else _("Show"))
 
     def show_window(self):
-        if self.window.isMinimized():
-            self.window.showNormal()
-        else:
-            self.window.show()
-        self.window.raise_()
-        self.window.activateWindow()
-        if hasattr(self.window, "dock_manager"):
-            self.window.dock_manager.restore_floating_docks()
+        self.window.show_and_focus()
         self._sync_label()
 
     def hide_window(self):

@@ -11,6 +11,7 @@ key_dict = {
         "New": "Ctrl+N",
         "Open file": "Ctrl+O",
         "Open folder": "Ctrl+Shift+O",
+        "Close image": "Ctrl+W",
         "Save": "Ctrl+S",
         "Save As": "Ctrl+Shift+S",
         "Undo": "Ctrl+Z",

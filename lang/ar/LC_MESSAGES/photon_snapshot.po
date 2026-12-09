@@ -18,6 +18,9 @@ msgstr "&حول Photon Snapshot"
 msgid "&Actual Size"
 msgstr "الحجم &الفعلي"
 
+msgid "&Close Image"
+msgstr "&إغلاق الصورة"
+
 msgid "&Edit"
 msgstr "&تحرير"
 
@@ -380,6 +383,9 @@ msgstr "انقر للوضع"
 
 msgid "Close"
 msgstr "إغلاق"
+
+msgid "Close image"
+msgstr "إغلاق الصورة"
 
 msgid "Color:"
 msgstr "اللون:"

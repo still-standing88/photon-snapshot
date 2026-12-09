@@ -1,6 +1,8 @@
-"""Single-instance coordination on Linux, where AppGuard has no wheel."""
+"""Single-instance coordination and queued open requests using Qt IPC."""
 
 import os
+import sys
+from hashlib import sha256
 from pathlib import Path
 from time import monotonic, sleep
 
@@ -11,8 +13,9 @@ from PySide6.QtNetwork import QLocalServer, QLocalSocket
 class LocalAppGuard:
     def __init__(self, name):
         runtime = Path(QStandardPaths.writableLocation(QStandardPaths.StandardLocation.RuntimeLocation))
-        self.socket_path = str(runtime / name)
-        self.lock = QLockFile(self.socket_path + ".lock")
+        self.socket_path = (name + '-' + sha256(os.fsencode(runtime)).hexdigest()[:16]
+                            if sys.platform == 'win32' else str(runtime / name))
+        self.lock = QLockFile(str(runtime / (name + ".lock")))
         self.lock.setStaleLockTime(0)
         self.server = QLocalServer()
         self.server.setSocketOptions(QLocalServer.SocketOption.UserAccessOption)
@@ -40,6 +43,11 @@ class LocalAppGuard:
         socket.connectToServer(self.socket_path)
         if not socket.waitForConnected(100):
             return False
+        if sys.platform == 'win32':
+            import ctypes
+            # Transfer the launcher's foreground permission before the
+            # primary receives the request to reveal its window.
+            ctypes.windll.user32.AllowSetForegroundWindow(-1)
         message = os.fsencode(path) + b"\0" if path else b"\0"
         if socket.write(message) != len(message):
             return False

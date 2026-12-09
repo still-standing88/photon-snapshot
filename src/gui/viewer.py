@@ -111,6 +111,16 @@ class ImageViewer(QScrollArea):
         self._cached_qimage = None
         self._update_display()
 
+    def clear_image(self):
+        self.original_pixmap = None
+        self.current_pixmap = None
+        self._cached_qimage = None
+        self.current_shape = None
+        self._stroke_points = []
+        self.clear_overlays()
+        self.image_label.clear()
+        self.image_label.resize(0, 0)
+
     def _get_qimage(self) -> QImage | None:
         """Cached QImage view of the original pixmap. Converting the whole
         pixmap via toImage() on every mouse-move (pixel info mode) was very

@@ -18,6 +18,9 @@ msgstr "&Acerca de Photon Snapshot"
 msgid "&Actual Size"
 msgstr "Tamaño &real"
 
+msgid "&Close Image"
+msgstr "&Cerrar imagen"
+
 msgid "&Edit"
 msgstr "&Editar"
 
@@ -380,6 +383,9 @@ msgstr "Clic para colocar"
 
 msgid "Close"
 msgstr "Cerrar"
+
+msgid "Close image"
+msgstr "Cerrar imagen"
 
 msgid "Color:"
 msgstr "Color:"

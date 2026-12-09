@@ -16,87 +16,91 @@ msgstr ""
 msgid " px"
 msgstr ""
 
-#: src/gui/main_window.py:299
+#: src/gui/main_window.py:307
 msgid "&About Photon Snapshot"
 msgstr ""
 
-#: src/gui/main_window.py:216
+#: src/gui/main_window.py:224
 msgid "&Actual Size"
 msgstr ""
 
-#: src/gui/main_window.py:167
+#: src/gui/main_window.py:143
+msgid "&Close Image"
+msgstr ""
+
+#: src/gui/main_window.py:175
 msgid "&Edit"
 msgstr ""
 
-#: src/gui/main_window.py:223
+#: src/gui/main_window.py:231
 msgid "&Explorer"
 msgstr ""
 
-#: src/gui/main_window.py:101
+#: src/gui/main_window.py:102
 msgid "&File"
 msgstr ""
 
-#: src/gui/main_window.py:211
+#: src/gui/main_window.py:219
 msgid "&Fit to Window"
 msgstr ""
 
-#: src/gui/main_window.py:246
+#: src/gui/main_window.py:254
 msgid "&Grid"
 msgstr ""
 
-#: src/gui/main_window.py:287
+#: src/gui/main_window.py:295
 msgid "&Hotkeys..."
 msgstr ""
 
-#: src/gui/main_window.py:110
+#: src/gui/main_window.py:111
 msgid "&New"
 msgstr ""
 
-#: src/gui/main_window.py:104
+#: src/gui/main_window.py:105
 msgid "&New..."
 msgstr ""
 
-#: src/gui/main_window.py:113
+#: src/gui/main_window.py:114
 msgid "&Open..."
 msgstr ""
 
-#: src/gui/main_window.py:279
+#: src/gui/main_window.py:287
 msgid "&Options"
 msgstr ""
 
-#: src/gui/main_window.py:262
+#: src/gui/main_window.py:270
 msgid "&Pixel Info"
 msgstr ""
 
-#: src/gui/main_window.py:282
+#: src/gui/main_window.py:290
 msgid "&Preferences..."
 msgstr ""
 
-#: src/gui/main_window.py:177
+#: src/gui/main_window.py:185
 msgid "&Redo"
 msgstr ""
 
-#: src/gui/main_window.py:186
+#: src/gui/main_window.py:194
 msgid "&Reset to Original"
 msgstr ""
 
-#: src/gui/main_window.py:254
+#: src/gui/main_window.py:262
 msgid "&Ruler"
 msgstr ""
 
-#: src/gui/main_window.py:128
+#: src/gui/main_window.py:129
 msgid "&Save"
 msgstr ""
 
-#: src/gui/main_window.py:230
+#: src/gui/main_window.py:238
 msgid "&Toolbar"
 msgstr ""
 
-#: src/gui/main_window.py:170
+#: src/gui/main_window.py:178
 msgid "&Undo"
 msgstr ""
 
-#: src/gui/main_window.py:198
+#: src/gui/main_window.py:206
 msgid "&View"
 msgstr ""
 
@@ -120,7 +124,7 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
-#: src/gui/main_window.py:689
+#: src/gui/main_window.py:726
 msgid "Active Jobs"
 msgstr ""
 
@@ -293,7 +297,7 @@ msgstr ""
 msgid "Are you sure you want to reset all hotkeys to default?"
 msgstr ""
 
-#: src/gui/animation_workspace.py:486
+#: src/gui/animation_workspace.py:512
 msgid "Artwork Colour"
 msgstr ""
 
@@ -377,7 +381,7 @@ msgstr ""
 msgid "Building interface..."
 msgstr ""
 
-#: src/gui/animation_workspace.py:210
+#: src/gui/animation_workspace.py:219
 #: src/gui/dialogs/hotkeys_dialog.py:160
 #: src/gui_controls/job_progress_dialog.py:35
 msgid "Cancel"
@@ -391,7 +395,7 @@ msgstr ""
 msgid "Cancelling... Waiting for the current encoder to finish."
 msgstr ""
 
-#: src/gui/animation_workspace.py:220
+#: src/gui/animation_workspace.py:229
 msgid "Cancelling... Waiting for the current operation to finish."
 msgstr ""
 
@@ -399,7 +403,7 @@ msgstr ""
 msgid "Cannot Begin"
 msgstr ""
 
-#: src/gui/animation_workspace.py:327
+#: src/gui/animation_workspace.py:336
 msgid "Cannot Open Image"
 msgstr ""
 
@@ -427,7 +431,7 @@ msgstr ""
 msgid "Changing the language requires restarting the application."
 msgstr ""
 
-#: src/gui/main_window.py:294
+#: src/gui/main_window.py:302
 msgid "Check for &Updates..."
 msgstr ""
 
@@ -439,7 +443,7 @@ msgstr ""
 msgid "Check for updates on startup"
 msgstr ""
 
-#: src/gui/animation_workspace.py:346
+#: src/gui/animation_workspace.py:374
 msgid "Choose an Animation Format"
 msgstr ""
 
@@ -499,7 +503,7 @@ msgstr ""
 msgid "Clear Overlays"
 msgstr ""
 
-#: src/gui/main_window.py:147
+#: src/gui/main_window.py:155
 #: src/app_constance/default_keys.py:key_dict
 msgid "Clear Recent Files"
 msgstr ""
@@ -508,7 +512,7 @@ msgstr ""
 msgid "Click and drag on the image to draw. This permanently edits the pixels."
 msgstr ""
 
-#: src/gui/animation_workspace.py:437
+#: src/gui/animation_workspace.py:463
 msgid "Click the canvas to place text"
 msgstr ""
 
@@ -522,6 +526,10 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
+#: src/app_constance/default_keys.py:key_dict
+msgid "Close image"
+msgstr ""
+
 #: src/gui/dialogs/text_overlay_dialog.py:66
 msgid "Color:"
 msgstr ""
@@ -530,7 +538,7 @@ msgstr ""
 msgid "Colour"
 msgstr ""
 
-#: src/gui/animation_workspace.py:482
+#: src/gui/animation_workspace.py:508
 msgid "Colour..."
 msgstr ""
 
@@ -579,7 +587,7 @@ msgstr ""
 msgid "Could not save shortcuts: {error}"
 msgstr ""
 
-#: src/gui/main_window.py:107
+#: src/gui/main_window.py:108
 msgid "Create a new blank image"
 msgstr ""
 
@@ -597,7 +605,7 @@ msgid "Crop by Coordinates"
 msgstr ""
 
 #: src/gui/editor_panel.py:215
-#: src/gui/main_window.py:193
+#: src/gui/main_window.py:201
 msgid "Crop by Coordinates..."
 msgstr ""
 
@@ -621,7 +629,7 @@ msgstr ""
 msgid "Current path"
 msgstr ""
 
-#: src/gui/main_window.py:333
+#: src/gui/main_window.py:341
 msgid "Current zoom level"
 msgstr ""
 
@@ -697,7 +705,7 @@ msgstr ""
 msgid "Duration:"
 msgstr ""
 
-#: src/gui/main_window.py:161
+#: src/gui/main_window.py:169
 msgid "E&xit"
 msgstr ""
 
@@ -709,7 +717,7 @@ msgstr ""
 msgid "Edit Artwork"
 msgstr ""
 
-#: src/gui/animation_workspace.py:465
+#: src/gui/animation_workspace.py:491
 msgid "Edit Text and Shapes"
 msgstr ""
 
@@ -789,7 +797,7 @@ msgstr ""
 msgid "Explorer Toolbar"
 msgstr ""
 
-#: src/gui/animation_workspace.py:406
+#: src/gui/animation_workspace.py:432
 #: src/gui/dialogs/export_dialog.py:95
 #: src/app_constance/default_keys.py:key_dict
 msgid "Export Animation"
@@ -799,11 +807,11 @@ msgstr ""
 msgid "Export Animation..."
 msgstr ""
 
-#: src/gui/animation_workspace.py:417
+#: src/gui/animation_workspace.py:443
 msgid "Export complete"
 msgstr ""
 
-#: src/gui/animation_workspace.py:406
+#: src/gui/animation_workspace.py:432
 #: src/app_constance/default_keys.py:key_dict
 msgid "Export Current Frame"
 msgstr ""
@@ -816,7 +824,7 @@ msgstr ""
 msgid "Export Frames"
 msgstr ""
 
-#: src/gui/animation_workspace.py:395
+#: src/gui/animation_workspace.py:421
 msgid "Export Frames Folder"
 msgstr ""
 
@@ -824,7 +832,7 @@ msgstr ""
 msgid "Export Frames..."
 msgstr ""
 
-#: src/gui/animation_workspace.py:416
+#: src/gui/animation_workspace.py:442
 msgid "Exporting Images"
 msgstr ""
 
@@ -836,7 +844,7 @@ msgstr ""
 msgid "File"
 msgstr ""
 
-#: src/gui/main_window.py:611
+#: src/gui/main_window.py:648
 msgid "File Not Found"
 msgstr ""
 
@@ -845,7 +853,7 @@ msgstr ""
 msgid "Files"
 msgstr ""
 
-#: src/gui/animation_workspace.py:270
+#: src/gui/animation_workspace.py:279
 msgid "Fill with cropping"
 msgstr ""
 
@@ -873,7 +881,7 @@ msgstr ""
 msgid "Fit to Window"
 msgstr ""
 
-#: src/gui/animation_workspace.py:269
+#: src/gui/animation_workspace.py:278
 msgid "Fit with transparent padding"
 msgstr ""
 
@@ -918,7 +926,7 @@ msgstr ""
 msgid "Folder path"
 msgstr ""
 
-#: src/gui/animation_workspace.py:474
+#: src/gui/animation_workspace.py:500
 msgid "Font size:"
 msgstr ""
 
@@ -1004,7 +1012,7 @@ msgstr ""
 msgid "Height (pixels)"
 msgstr ""
 
-#: src/gui/animation_workspace.py:473
+#: src/gui/animation_workspace.py:499
 #: src/gui/dialogs/new_image_dialog.py:44
 msgid "Height:"
 msgstr ""
@@ -1049,7 +1057,7 @@ msgstr ""
 msgid "Image Conversion Progress"
 msgstr ""
 
-#: src/gui/main_window.py:334
+#: src/gui/main_window.py:342
 msgid "Image dimensions"
 msgstr ""
 
@@ -1066,11 +1074,11 @@ msgstr ""
 msgid "Images"
 msgstr ""
 
-#: src/gui/animation_workspace.py:265
+#: src/gui/animation_workspace.py:274
 msgid "Import Frame Sizing"
 msgstr ""
 
-#: src/gui/animation_workspace.py:261
+#: src/gui/animation_workspace.py:270
 #: src/app_constance/default_keys.py:key_dict
 msgid "Import Frames"
 msgstr ""
@@ -1080,11 +1088,11 @@ msgstr ""
 msgid "Import Frames..."
 msgstr ""
 
-#: src/gui/animation_workspace.py:267
+#: src/gui/animation_workspace.py:276
 msgid "Import order follows file selection. Choose sizing for the existing canvas."
 msgstr ""
 
-#: src/gui/animation_workspace.py:296
+#: src/gui/animation_workspace.py:305
 msgid "Importing Frames"
 msgstr ""
 
@@ -1174,7 +1182,7 @@ msgstr ""
 msgid "Load Preset"
 msgstr ""
 
-#: src/gui/animation_workspace.py:324
+#: src/gui/animation_workspace.py:333
 msgid "Loaded: "
 msgstr ""
 
@@ -1194,15 +1202,15 @@ msgstr ""
 msgid "Lossless WebP"
 msgstr ""
 
-#: src/gui/main_window.py:306
+#: src/gui/main_window.py:314
 msgid "Main"
 msgstr ""
 
-#: src/gui/main_window.py:98
+#: src/gui/main_window.py:99
 msgid "Main menu"
 msgstr ""
 
-#: src/gui/main_window.py:308
+#: src/gui/main_window.py:316
 msgid "Main toolbar"
 msgstr ""
 
@@ -1214,7 +1222,7 @@ msgstr ""
 msgid "Metadata is removed by default. GIF supports transparent or opaque pixels; partial alpha is thresholded."
 msgstr ""
 
-#: src/gui/main_window.py:156
+#: src/gui/main_window.py:164
 #: src/app_constance/default_keys.py:key_dict
 msgid "Minimize to Tray"
 msgstr ""
@@ -1278,11 +1286,11 @@ msgstr ""
 msgid "New image dialog"
 msgstr ""
 
-#: src/gui/main_window.py:105
+#: src/gui/main_window.py:106
 msgid "New Image..."
 msgstr ""
 
-#: src/gui/main_window.py:441
+#: src/gui/main_window.py:449
 msgid "New {width} × {height} image"
 msgstr ""
 
@@ -1306,7 +1314,7 @@ msgstr ""
 msgid "No notification"
 msgstr ""
 
-#: src/gui/main_window.py:587
+#: src/gui/main_window.py:624
 msgid "No recent files"
 msgstr ""
 
@@ -1343,15 +1351,15 @@ msgstr ""
 msgid "Onion skin"
 msgstr ""
 
-#: src/gui/animation_workspace.py:474
+#: src/gui/animation_workspace.py:500
 msgid "Opacity:"
 msgstr ""
 
-#: src/gui/main_window.py:120
+#: src/gui/main_window.py:121
 msgid "Open &Folder..."
 msgstr ""
 
-#: src/gui/main_window.py:121
+#: src/gui/main_window.py:122
 msgid "Open a folder in the explorer"
 msgstr ""
 
@@ -1359,7 +1367,7 @@ msgstr ""
 msgid "Open add text overlay dialog"
 msgstr ""
 
-#: src/gui/main_window.py:115
+#: src/gui/main_window.py:116
 msgid "Open an image file"
 msgstr ""
 
@@ -1372,7 +1380,7 @@ msgid "Open file"
 msgstr ""
 
 #: src/gui/explorer.py:188
-#: src/gui/main_window.py:449
+#: src/gui/main_window.py:457
 msgid "Open Folder"
 msgstr ""
 
@@ -1381,7 +1389,7 @@ msgid "Open folder"
 msgstr ""
 
 #: src/gui/explorer.py:191
-#: src/gui/main_window.py:444
+#: src/gui/main_window.py:452
 msgid "Open Image"
 msgstr ""
 
@@ -1389,11 +1397,11 @@ msgstr ""
 msgid "Open Selected"
 msgstr ""
 
-#: src/gui/animation_workspace.py:315
+#: src/gui/animation_workspace.py:324
 msgid "Opening Image"
 msgstr ""
 
-#: src/gui/animation_workspace.py:240
+#: src/gui/animation_workspace.py:249
 msgid "Operation Failed"
 msgstr ""
 
@@ -1598,11 +1606,11 @@ msgstr ""
 msgid "Radius (pixels)"
 msgstr ""
 
-#: src/gui/main_window.py:332
+#: src/gui/main_window.py:340
 msgid "Ready"
 msgstr ""
 
-#: src/gui/main_window.py:144
+#: src/gui/main_window.py:152
 msgid "Recent Files"
 msgstr ""
 
@@ -1618,7 +1626,7 @@ msgstr ""
 msgid "Redo"
 msgstr ""
 
-#: src/gui/main_window.py:480
+#: src/gui/main_window.py:517
 msgid "Redone"
 msgstr ""
 
@@ -1656,7 +1664,7 @@ msgstr ""
 msgid "Reset to Default"
 msgstr ""
 
-#: src/gui/main_window.py:487
+#: src/gui/main_window.py:524
 msgid "Reset to original"
 msgstr ""
 
@@ -1712,15 +1720,15 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: src/gui/main_window.py:135
+#: src/gui/main_window.py:136
 msgid "Save &As..."
 msgstr ""
 
-#: src/gui/animation_workspace.py:346
+#: src/gui/animation_workspace.py:374
 msgid "Save an editable .photonanim project or export GIF/WebP. Use Export Current Frame for still images."
 msgstr ""
 
-#: src/gui/animation_workspace.py:338
+#: src/gui/animation_workspace.py:359
 msgid "Save Animation Project"
 msgstr ""
 
@@ -1728,7 +1736,8 @@ msgstr ""
 msgid "Save As"
 msgstr ""
 
-#: src/gui/animation_workspace.py:338
+#: src/gui/animation_workspace.py:359
+#: src/gui/animation_workspace.py:371
 msgid "Save Image As"
 msgstr ""
 
@@ -1736,11 +1745,11 @@ msgstr ""
 msgid "Save Preset"
 msgstr ""
 
-#: src/gui/animation_workspace.py:373
+#: src/gui/animation_workspace.py:399
 msgid "Saved: "
 msgstr ""
 
-#: src/gui/animation_workspace.py:366
+#: src/gui/animation_workspace.py:392
 msgid "Saving Document"
 msgstr ""
 
@@ -1846,7 +1855,7 @@ msgstr ""
 msgid "Show background behind text"
 msgstr ""
 
-#: src/gui/main_window.py:225
+#: src/gui/main_window.py:233
 msgid "Show or hide the Explorer panel"
 msgstr ""
 
@@ -1866,7 +1875,7 @@ msgstr ""
 msgid "Sort by"
 msgstr ""
 
-#: src/gui/animation_workspace.py:273
+#: src/gui/animation_workspace.py:282
 msgid "Sort naturally by filename"
 msgstr ""
 
@@ -1878,15 +1887,15 @@ msgstr ""
 msgid "Speckle Reduction"
 msgstr ""
 
-#: src/gui/main_window.py:237
+#: src/gui/main_window.py:245
 msgid "Status &Bar"
 msgstr ""
 
-#: src/gui/main_window.py:327
+#: src/gui/main_window.py:335
 msgid "Status bar"
 msgstr ""
 
-#: src/gui/main_window.py:332
+#: src/gui/main_window.py:340
 msgid "Status message"
 msgstr ""
 
@@ -1894,15 +1903,15 @@ msgstr ""
 msgid "Strength (%)"
 msgstr ""
 
-#: src/gui/animation_workspace.py:271
+#: src/gui/animation_workspace.py:280
 msgid "Stretch"
 msgstr ""
 
-#: src/gui/main_window.py:530
+#: src/gui/main_window.py:567
 msgid "Stroke drawn"
 msgstr ""
 
-#: src/gui/animation_workspace.py:474
+#: src/gui/animation_workspace.py:500
 msgid "Stroke width:"
 msgstr ""
 
@@ -1930,16 +1939,16 @@ msgstr ""
 msgid "Text overlay position"
 msgstr ""
 
-#: src/gui/animation_workspace.py:473
+#: src/gui/animation_workspace.py:499
 #: src/gui/dialogs/text_overlay_dialog.py:33
 msgid "Text:"
 msgstr ""
 
-#: src/gui/main_window.py:612
+#: src/gui/main_window.py:649
 msgid "The file '{path}' no longer exists and will be removed from recent files."
 msgstr ""
 
-#: src/gui/main_window.py:665
+#: src/gui/main_window.py:702
 msgid "The image has been modified. Do you want to save your changes?"
 msgstr ""
 
@@ -2084,11 +2093,11 @@ msgstr ""
 msgid "Undo"
 msgstr ""
 
-#: src/gui/main_window.py:476
+#: src/gui/main_window.py:513
 msgid "Undone"
 msgstr ""
 
-#: src/gui/main_window.py:664
+#: src/gui/main_window.py:701
 msgid "Unsaved Changes"
 msgstr ""
 
@@ -2112,11 +2121,11 @@ msgstr ""
 msgid "Viewer"
 msgstr ""
 
-#: src/gui/animation_workspace.py:480
+#: src/gui/animation_workspace.py:506
 msgid "Visible"
 msgstr ""
 
-#: src/gui/main_window.py:689
+#: src/gui/main_window.py:726
 msgid "Wait for active jobs before exiting? Choose No to cancel them and exit after cleanup."
 msgstr ""
 
@@ -2140,24 +2149,24 @@ msgstr ""
 msgid "Width (pixels)"
 msgstr ""
 
-#: src/gui/animation_workspace.py:473
+#: src/gui/animation_workspace.py:499
 #: src/gui/dialogs/new_image_dialog.py:37
 msgid "Width:"
 msgstr ""
 
-#: src/gui/animation_workspace.py:473
+#: src/gui/animation_workspace.py:499
 msgid "X:"
 msgstr ""
 
-#: src/gui/animation_workspace.py:473
+#: src/gui/animation_workspace.py:499
 msgid "Y:"
 msgstr ""
 
-#: src/gui/main_window.py:201
+#: src/gui/main_window.py:209
 msgid "Zoom &In"
 msgstr ""
 
-#: src/gui/main_window.py:206
+#: src/gui/main_window.py:214
 msgid "Zoom &Out"
 msgstr ""
 
@@ -2169,11 +2178,11 @@ msgstr ""
 msgid "Zoom Out"
 msgstr ""
 
-#: src/gui/main_window.py:333
+#: src/gui/main_window.py:341
 msgid "Zoom: 100%"
 msgstr ""
 
-#: src/gui/main_window.py:533
+#: src/gui/main_window.py:570
 msgid "Zoom: {percent:.0f}%"
 msgstr ""
 

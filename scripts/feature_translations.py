@@ -1,5 +1,7 @@
 """Animation and image conversion labels (French, Spanish, Arabic)."""
 ROWS = '''
+&Close Image|&Fermer l’image|&Cerrar imagen|&إغلاق الصورة
+Close image|Fermer l’image|Cerrar imagen|إغلاق الصورة
  ms| ms| ms| مللي ثانية
 Active Jobs|Tâches actives|Trabajos activos|المهام النشطة
 Add Blank|Ajouter une image vide|Añadir fotograma vacío|إضافة إطار فارغ

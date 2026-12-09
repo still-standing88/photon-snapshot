@@ -1,10 +1,11 @@
 import os
+import sys
 
 from PIL import Image as PILImage
 
 from PySide6.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
-                             QSplitter, QMessageBox, QFileDialog, QSizePolicy)
-from PySide6.QtCore import Qt, QTimer, QSignalBlocker
+                             QSplitter, QMessageBox, QFileDialog, QSizePolicy, QApplication)
+from PySide6.QtCore import Qt, QTimer, QSignalBlocker, Slot
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence, QIcon
 
 from .viewer import ImageViewer
@@ -138,6 +139,13 @@ class MainWindow(QMainWindow, AnimationWorkspace):
         self.save_as_action.setEnabled(False)
         key_config.bind_action("Main Window", "Save As", self.save_as_action)
         file_menu.addAction(self.save_as_action)
+
+        self.close_image_action = QAction(_("&Close Image"), self)
+        self.close_image_action.setShortcut(QKeySequence.StandardKey.Close)
+        self.close_image_action.triggered.connect(self.close_image)
+        self.close_image_action.setEnabled(False)
+        key_config.bind_action("Main Window", "Close image", self.close_image_action)
+        file_menu.addAction(self.close_image_action)
 
         file_menu.addSeparator()
 
@@ -459,8 +467,37 @@ class MainWindow(QMainWindow, AnimationWorkspace):
         self.load_document_file(file_path)
 
 
-    def cli_load_file(self, ipc_msg_data: dict):
-        self.load_file(ipc_msg_data["msg_data"])
+    def show_and_focus(self):
+        # Removing only the minimized flag preserves a maximized window.
+        self.setWindowState(self.windowState() & ~Qt.WindowState.WindowMinimized)
+        self.show()
+        self.dock_manager.restore_floating_docks()
+        self.raise_()
+        self.activateWindow()
+        if sys.platform == "win32":
+            import ctypes
+            ctypes.windll.user32.SetForegroundWindow(ctypes.c_void_p(int(self.winId())))
+        modal = QApplication.activeModalWidget()
+        if modal:
+            modal.raise_()
+            modal.activateWindow()
+
+    @Slot(str)
+    def open_from_instance(self, path):
+        self.show_and_focus()
+        self.load_file(path)
+
+    def close_image(self):
+        if not self._confirm_close():
+            return
+        self.playback.stop()
+        self._load_generation += 1
+        self._cancel_viewer_modes()
+        self._pending_text = None
+        self.current_file_path = None
+        self.editor.state.clear_document()
+        self.editor_panel.reset_controls()
+        self.status_label.setText("")
 
     def save_file(self):
         self.save_document()
@@ -555,13 +592,13 @@ class MainWindow(QMainWindow, AnimationWorkspace):
         self.coordinate_crop_action.setEnabled(has_image)
         self.save_action.setEnabled(has_image)
         self.save_as_action.setEnabled(has_image)
+        self.close_image_action.setEnabled(has_image)
         self.reset_action.setEnabled(has_image)
         self.undo_action.setEnabled(self.editor.can_undo())
         self.redo_action.setEnabled(self.editor.can_redo())
 
-        if self.editor.current_image:
-            self.refresh_document_view()
-            self._update_image_info()
+        self.refresh_document_view()
+        self._update_image_info()
 
         self._update_window_title()
 

@@ -167,6 +167,15 @@ class AnimationWorkspace:
     def refresh_document_view(self, playback=False):
         document = self.editor.document
         if not document:
+            self._last_document_id = None
+            self._last_content_revision = None
+            self._display_cache.clear()
+            self.animation_visible_action.setChecked(False)
+            self.scope_row.hide()
+            self.viewer.clear_image()
+            self.animation_panel.refresh()
+            for name, action in self.workspace_actions.items():
+                action.setEnabled(name in ('New Animation', 'Batch Image Converter'))
             return
         replaced = document.id != self._last_document_id
         if replaced:
@@ -381,7 +390,7 @@ class AnimationWorkspace:
                 export_document(path, snapshot, options, render_frame, cancel=control.cancelled.is_set)
             return path
         saved = self._run_worker(_('Saving Document'), save)
-        if saved is not None and self.editor.document.id == snapshot.id:
+        if saved is not None and self.editor.document and self.editor.document.id == snapshot.id:
             self.current_file_path = str(saved)
             self.export_options = options
             self.editor.current_image.format = options.format_id

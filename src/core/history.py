@@ -53,6 +53,18 @@ class EditorState:
     def load_image(self, image):
         self.load_document(Document.still(image))
 
+    def clear_document(self):
+        self.document = None
+        self.active_frame_id = None
+        self.selected_frame_ids.clear()
+        self.history.clear()
+        self.current_index = -1
+        self.baseline = None
+        self.state_id = new_id()
+        self.saved_state_id = self.state_id
+        self.end_gesture()
+        self._notify_state_changed()
+
     def load_document(self, document, unsaved=False):
         document.validate()
         self.document = document
